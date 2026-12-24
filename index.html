@@ -4,8 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111714">
-  <meta name="description" content="Kenneth J. Park — Rutgers Computer Science student and full-stack developer. Explore software experience, selected projects, and resume.">
+  <meta name="description" content="Kenneth J. Park, Rutgers Computer Science student and full-stack developer. Software experience, selected projects, and resume.">
   <title>Kenneth Park</title>
+  <link rel="canonical" href="https://aye-shun.github.io/kenneth-park-portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aye-shun.github.io/kenneth-park-portfolio/">
+  <meta property="og:title" content="Kenneth J. Park">
+  <meta property="og:description" content="Rutgers Computer Science student and full-stack developer. Software experience, selected projects, and resume.">
+  <meta property="og:image" content="https://aye-shun.github.io/kenneth-park-portfolio/assets/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kenneth J. Park, Rutgers University, Computer Science, next to a small terminal showing profile.json">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -36,7 +46,7 @@
         <p class="location">Linwood, New Jersey</p>
       </div>
       <div class="hero-visual">
-        <div class="terminal" aria-label="Developer profile">
+        <div class="terminal" role="group" aria-label="Developer profile">
           <div class="terminal-top"><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>profile.json</span></div>
           <div class="terminal-code">
             <p class="muted-code">{</p>
@@ -58,6 +68,11 @@
         <h3><a href="https://github.com/Aye-Shun/lanewise" target="_blank" rel="noopener noreferrer">Lanewise</a></h3>
         <p class="project-stack">Swift · SwiftUI · macOS</p>
         <p>A League of Legends companion for macOS with player scouting, match history, and live-game information. Includes an overlay with spell timers, build-data caching, and builds for Apple silicon and Intel.</p>
+        <p class="project-links"><a href="https://github.com/Aye-Shun/lanewise/releases/latest" target="_blank" rel="noopener noreferrer">Download the latest release</a></p>
+        <figure class="project-shot">
+          <img src="assets/lanewise-match-history.webp" width="1060" height="590" loading="lazy" decoding="async" alt="Lanewise’s Match History screen: a summary and grade for the last game, a list of recent games, and the details of the selected game.">
+          <figcaption>Match History, shown with the app’s sample data</figcaption>
+        </figure>
       </article>
       <article class="project-item">
         <h3><a href="https://github.com/Aye-Shun/bookmark-api" target="_blank" rel="noopener noreferrer">Bookmark API</a></h3>
@@ -69,6 +84,12 @@
         <p class="project-stack">Python · CLI · GitHub Actions</p>
         <p>A command-line tool for checking missing values, duplicate rows, and malformed CSV records. It can also return JSON and exit codes for use in scripts.</p>
       </article>
+      <article class="project-item">
+        <h3><a href="https://github.com/Aye-Shun/second-opinion" target="_blank" rel="noopener noreferrer">Second Opinion</a></h3>
+        <p class="project-stack">Python · CLI</p>
+        <p>A command-line tool that has Claude, Gemini, and GPT review the same code change, check each other’s findings, and return one ranked report. I picked the project and approved the design. The models wrote the code.</p>
+        <p class="project-links"><a href="https://aye-shun.github.io/second-opinion/" target="_blank" rel="noopener noreferrer">Step through a saved review</a></p>
+      </article>
     </section>
 
     <section class="paper-section" id="experience" aria-labelledby="experience-title">
@@ -76,7 +97,7 @@
         <div class="section-intro"><h2 id="experience-title">Experience</h2><a class="text-link" href="assets/Kenneth-Park-Resume.pdf" target="_blank" rel="noopener">Full resume</a></div>
         <div class="experience-list">
           <article class="experience-item">
-            <div class="experience-meta"><span class="label">Rutgers University</span><time>Jun — Sep 2026</time></div>
+            <div class="experience-meta"><span class="label">Rutgers University</span><span class="dates">Jun — Sep 2026</span></div>
             <h3>Full-Stack Software Developer</h3>
             <p class="position-detail">Student Worker · Center for Urban Policy Research<br>Data Informatics Group · New Brunswick, NJ</p>
             <p>Built and maintained a Census ACS data platform for Rutgers’ Bloustein School using FastAPI, PostgreSQL, and React.</p>
@@ -84,12 +105,12 @@
 
           </article>
           <article class="experience-item">
-            <div class="experience-meta"><span class="label">OpenQQuantify</span><time>Jun — Dec 2025</time></div>
+            <div class="experience-meta"><span class="label">OpenQQuantify</span><span class="dates">Jun — Dec 2025</span></div>
             <h3>Software Intern</h3><p class="position-detail">New Brunswick, NJ</p>
             <p>Developed internal workflow automation, refactored application code, and investigated performance issues. Collaborated on testing, debugging, and software documentation.</p>
           </article>
           <article class="experience-item additional">
-            <div class="experience-meta"><span class="label">Additional experience</span><time>Oct 2025 — Present</time></div>
+            <div class="experience-meta"><span class="label">Additional experience</span><span class="dates">Oct 2025 — Present</span></div>
             <h3>Front Desk Supervisor</h3><p class="position-detail">Rutgers Civic Square Building</p>
             <p>Supervise building access and visitor check-in, support scheduling and inquiries, and maintain accurate records.</p>
           </article>

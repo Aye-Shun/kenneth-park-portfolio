@@ -2,7 +2,7 @@
   'use strict';
 
   const EMAIL = 'kennethpark14@gmail.com';
-  const SECTION_IDS = ['projects', 'experience', 'stack', 'contact'];
+  const SECTION_IDS = ['top', 'projects', 'experience', 'stack', 'contact'];
 
   function revealTerminal() {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -60,42 +60,29 @@
     function currentPosition() {
       const marker = window.innerHeight * 0.35;
       const passed = sections.filter(section => section.getBoundingClientRect().top <= marker);
-      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-      setCurrent(atBottom ? sections.at(-1).id : passed.at(-1)?.id);
+      const atBottom = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      if (!atBottom) {
+        setCurrent((passed.at(-1) || sections[0]).id);
+        return;
+      }
+      // The last sections can't scroll up to the marker. The one whose link was followed is current if it is in view.
+      const target = sections.find(section => `#${section.id}` === window.location.hash);
+      const inView = target && target.getBoundingClientRect().top >= 0;
+      setCurrent((inView ? target : sections.at(-1)).id);
     }
 
     currentPosition();
 
-    if ('IntersectionObserver' in window) {
-      const visible = new Map();
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) visible.set(entry.target.id, entry);
-          else visible.delete(entry.target.id);
-        });
-
-        const candidates = [...visible.values()].sort((left, right) =>
-          right.intersectionRatio - left.intersectionRatio ||
-          Math.abs(left.boundingClientRect.top) - Math.abs(right.boundingClientRect.top));
-        if (candidates.length) setCurrent(candidates[0].target.id);
-        else currentPosition();
-      }, {
-        rootMargin: '-20% 0px -45% 0px',
-        threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
+    let scheduled = false;
+    window.addEventListener('scroll', () => {
+      if (scheduled) return;
+      scheduled = true;
+      window.requestAnimationFrame(() => {
+        currentPosition();
+        scheduled = false;
       });
-      sections.forEach(section => observer.observe(section));
-    } else {
-      let scheduled = false;
-      window.addEventListener('scroll', () => {
-        if (scheduled) return;
-        scheduled = true;
-        window.requestAnimationFrame(() => {
-          currentPosition();
-          scheduled = false;
-        });
-      }, { passive: true });
-    }
-
+    }, { passive: true });
+    window.addEventListener('hashchange', currentPosition);
     window.addEventListener('resize', currentPosition, { passive: true });
   }
 
