@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111714">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
   <meta name="description" content="Kenneth J. Park, Rutgers Computer Science student and full-stack developer. Software experience, selected projects, and resume.">
   <title>Kenneth Park</title>
   <link rel="canonical" href="https://aye-shun.github.io/kenneth-park-portfolio/">
@@ -67,29 +69,60 @@
       <article class="project-item">
         <h3><a href="https://github.com/Aye-Shun/lanewise" target="_blank" rel="noopener noreferrer">Lanewise</a></h3>
         <p class="project-stack">Swift · SwiftUI · macOS</p>
-        <p>A League of Legends companion for macOS with player scouting, match history, and live-game information. Includes an overlay with spell timers, build-data caching, and builds for Apple silicon and Intel.</p>
-        <p class="project-links"><a href="https://github.com/Aye-Shun/lanewise/releases/latest" target="_blank" rel="noopener noreferrer">Download the latest release</a></p>
+        <p>A macOS app for League of Legends. When you lock in a champion it sets up your runes, items and summoner spells. In game, an overlay shows enemy spell timers, CS per minute and objectives. It reads the game only through Riot’s local APIs.</p>
+        <p class="project-links"><a href="https://github.com/Aye-Shun/lanewise/releases/latest" target="_blank" rel="noopener noreferrer">Download the latest release</a> <a href="https://github.com/Aye-Shun/lanewise" target="_blank" rel="noopener noreferrer">Code<span class="visually-hidden"> for Lanewise</span></a></p>
         <figure class="project-shot">
-          <img src="assets/lanewise-match-history.webp" width="1060" height="590" loading="lazy" decoding="async" alt="Lanewise’s Match History screen: a summary and grade for the last game, a list of recent games, and the details of the selected game.">
-          <figcaption>Match History, shown with the app’s sample data</figcaption>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lanewise-dark.webp"><img src="assets/lanewise-light.webp" width="1125" height="540" decoding="async" alt="Two parts of Lanewise: the Ahri against Yasuo lane matchup shown in champion select, and the in-game overlay with enemy spell timers, CS per minute and objective timers."></picture>
+          <figcaption>Champion select and the in-game overlay, shown with the app’s sample data</figcaption>
         </figure>
-      </article>
-      <article class="project-item">
-        <h3><a href="https://github.com/Aye-Shun/bookmark-api" target="_blank" rel="noopener noreferrer">Bookmark API</a></h3>
-        <p class="project-stack">Python · FastAPI · SQLite · pytest</p>
-        <p>An API for saving bookmarks, filtering by tags, and editing or deleting entries. It checks URLs and duplicate entries, with tests for validation and database persistence.</p>
-      </article>
-      <article class="project-item">
-        <h3><a href="https://github.com/Aye-Shun/csv-quality-check" target="_blank" rel="noopener noreferrer">CSV Quality Check</a></h3>
-        <p class="project-stack">Python · CLI · GitHub Actions</p>
-        <p>A command-line tool for checking missing values, duplicate rows, and malformed CSV records. It can also return JSON and exit codes for use in scripts.</p>
       </article>
       <article class="project-item">
         <h3><a href="https://github.com/Aye-Shun/second-opinion" target="_blank" rel="noopener noreferrer">Second Opinion</a></h3>
         <p class="project-stack">Python · CLI</p>
-        <p>A command-line tool that has Claude, Gemini, and GPT review the same code change, check each other’s findings, and return one ranked report. I picked the project and approved the design. The models wrote the code.</p>
-        <p class="project-links"><a href="https://aye-shun.github.io/second-opinion/" target="_blank" rel="noopener noreferrer">Step through a saved review</a></p>
+        <p>A command-line tool that has Claude, Gemini and GPT review the same code change, check each other’s findings, and return one ranked report. I picked the project and approved the design. The models wrote the code.</p>
+        <p class="project-links"><a href="https://aye-shun.github.io/second-opinion/" target="_blank" rel="noopener noreferrer">Step through a saved review</a> <a href="https://github.com/Aye-Shun/second-opinion" target="_blank" rel="noopener noreferrer">Code<span class="visually-hidden"> for Second Opinion</span></a></p>
+        <figure class="project-shot plain">
+          <picture><source media="(prefers-color-scheme: dark)" srcset="assets/second-opinion-dark.svg"><img src="assets/second-opinion-light.svg" width="836" height="248" decoding="async" alt="Three findings from the benchmark. All three models found the first. GPT alone found the other two, and Claude and Gemini agreed with both."></picture>
+        </figure>
       </article>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="card-art"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pathfinder-lab-dark.svg"><img src="assets/pathfinder-lab-light.svg" width="416" height="225" decoding="async" alt=""></picture></div>
+          <div class="card-text">
+            <h3><a href="https://github.com/Aye-Shun/pathfinder-lab" target="_blank" rel="noopener noreferrer">Pathfinder Lab</a></h3>
+            <p class="project-stack">JavaScript</p>
+            <p>Paint a map and watch BFS, Dijkstra and A* search it side by side. The tests compare every answer with a brute-force solver.</p>
+            <p class="project-links"><a href="https://aye-shun.github.io/pathfinder-lab/" target="_blank" rel="noopener noreferrer">Try it<span class="visually-hidden"> for Pathfinder Lab</span></a> <a href="https://github.com/Aye-Shun/pathfinder-lab" target="_blank" rel="noopener noreferrer">Code<span class="visually-hidden"> for Pathfinder Lab</span></a></p>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="card-art"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/gameboy-cpu-dark.svg"><img src="assets/gameboy-cpu-light.svg" width="416" height="225" decoding="async" alt=""></picture></div>
+          <div class="card-text">
+            <h3><a href="https://github.com/Aye-Shun/gameboy-cpu" target="_blank" rel="noopener noreferrer">Game Boy CPU</a></h3>
+            <p class="project-stack">Python</p>
+            <p>The Game Boy’s processor in plain Python: all 500 instructions, interrupts and the timer, cycle by cycle. It has no screen or sound.</p>
+            <p class="project-links"><a href="https://github.com/Aye-Shun/gameboy-cpu" target="_blank" rel="noopener noreferrer">Code<span class="visually-hidden"> for Game Boy CPU</span></a></p>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="card-art"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bookmark-api-dark.svg"><img src="assets/bookmark-api-light.svg" width="416" height="225" decoding="async" alt=""></picture></div>
+          <div class="card-text">
+            <h3><a href="https://github.com/Aye-Shun/bookmark-api" target="_blank" rel="noopener noreferrer">Bookmark API</a></h3>
+            <p class="project-stack">Python · FastAPI · SQLite</p>
+            <p>Saves links and finds them again by tag or search. A failed save is never reported as saved, and a test checks that.</p>
+            <p class="project-links"><a href="https://github.com/Aye-Shun/bookmark-api" target="_blank" rel="noopener noreferrer">Code<span class="visually-hidden"> for Bookmark API</span></a></p>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="card-art"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/csv-quality-check-dark.svg"><img src="assets/csv-quality-check-light.svg" width="416" height="225" decoding="async" alt=""></picture></div>
+          <div class="card-text">
+            <h3><a href="https://github.com/Aye-Shun/csv-quality-check" target="_blank" rel="noopener noreferrer">CSV Quality Check</a></h3>
+            <p class="project-stack">Python</p>
+            <p>Finds missing cells, repeated rows and rows with the wrong number of fields, with line numbers. Prints text or JSON.</p>
+            <p class="project-links"><a href="https://github.com/Aye-Shun/csv-quality-check" target="_blank" rel="noopener noreferrer">Code<span class="visually-hidden"> for CSV Quality Check</span></a></p>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section class="paper-section" id="experience" aria-labelledby="experience-title">
