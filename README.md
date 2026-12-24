@@ -18,6 +18,8 @@ Visit <http://127.0.0.1:8000>. There is no install or build step.
 
 The page follows the system's light or dark setting, adapts to small screens and respects reduced-motion preferences. Email copying falls back to showing the address if clipboard access fails.
 
+After changing `styles.css` or `app.js`, raise the `?v=` number in `index.html`, so nobody gets the new page with the old file from their browser's cache.
+
 To check the JavaScript:
 
 ```sh
