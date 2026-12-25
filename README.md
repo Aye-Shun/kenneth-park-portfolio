@@ -4,6 +4,8 @@ My resume and project page. Plain HTML, CSS, and JavaScript, with a small animat
 
 [Open the website](https://aye-shun.github.io/kenneth-park-portfolio/)
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/website-dark.webp"><img src="assets/website-light.webp" alt="The top of the website: name, introduction and links on the left, a small terminal on the right, and the first project below."></picture>
+
 ## Run locally
 
 From this folder:
